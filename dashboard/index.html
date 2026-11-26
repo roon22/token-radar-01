@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">make.fun · token-radar-01 · $1,325 in USDC</p>
+    <h1>Token Radar</h1>
+    <p class="sub">Which protocols still record no token — and what a launch would be worth if the
+    market priced them the way it prices the tokens that already trade.</p>
+    <p class="meta" id="meta">Loading snapshot…</p>
+    <nav class="tabs" id="tabs" aria-label="Views">
+      <button type="button" data-view="board" class="active">Board</button>
+      <button type="button" data-view="live">Live tokens</button>
+      <button type="button" data-view="model">Model &amp; method</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="stats" class="stats" aria-label="Headline figures"></section>
+
+  <section id="view-board" class="view">
+    <div class="controls" role="search">
+      <label>Search <input id="q" type="search" placeholder="Protocol name or slug…" autocomplete="off"></label>
+      <label>Category
+        <select id="category"><option value="">All categories</option></select>
+      </label>
+      <label>Chain
+        <select id="chain"><option value="">All chains</option></select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="rank">Implied value (rank)</option>
+          <option value="tvl">TVL</option>
+          <option value="change">7-day change</option>
+          <option value="score">Launch score</option>
+          <option value="age">Age</option>
+        </select>
+      </label>
+      <label class="check"><input id="watchlist" type="checkbox"> Watchlist only</label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tablewrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+            <th class="num">TVL</th><th class="num">7d</th>
+            <th class="num">Implied value</th><th class="num">Score</th><th>Signal</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Click a row for the protocol's detail view: model breakdown, farm plan and comparables.</p>
+  </section>
+
+  <section id="view-detail" class="view" hidden>
+    <p><button type="button" id="back" class="linklike">← Back to the board</button></p>
+    <article id="detail"></article>
+  </section>
+
+  <section id="view-live" class="view" hidden>
+    <h2>Live tokens — the comparables</h2>
+    <p>These protocols already trade. Their market-cap-to-TVL ratios are the comparables the
+    model prices pre-token protocols against, category by category. The board never ranks them.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th></tr>
+        </thead>
+        <tbody id="live-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-model" class="view" hidden>
+    <h2>Model &amp; method</h2>
+    <div id="model-text"></div>
+    <h3>Category multiples</h3>
+    <p>Median market-cap-to-TVL of the live-token protocols in each category (three or more
+    needed, otherwise the market-wide median). Clamped to 0.05–1.50.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Category</th><th class="num">Multiple</th><th class="num">Live sample</th></tr></thead>
+        <tbody id="multiples"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p id="foot-source"></p>
+  <p>Implied values are model estimates from one frozen snapshot, not prices and not financial
+  advice. A protocol with no token may never launch one. Farm plans describe on-chain activity;
+  they are not a promise of any airdrop.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
